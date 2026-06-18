@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efatur'un Kalbi | Çağdaş Akçeşme</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f6f2;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* HEADER - Prada tarzı sade, siyah, güçlü */
+        header {
+            background: #0a0a0a;
+            padding: 18px 0;
+            border-bottom: 1px solid #2a2a2a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            font-style: italic;
+            color: #d4af37;
+            letter-spacing: 2px;
+        }
+
+        .logo-text span {
+            color: #fff;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #d4af37;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #d4af37;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO - Efatur'un Kalbi Çağdaş Akçeşme */
+        .hero {
+            padding: 100px 0 70px;
+            background: linear-gradient(135deg, #f8f6f2 0%, #ede8df 100%);
+            border-bottom: 1px solid #ddd6cb;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '✦';
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            font-size: 8rem;
+            color: #d4af37;
+            opacity: 0.1;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #8a7a6a;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.8rem;
+            font-weight: 700;
+            font-style: italic;
+            line-height: 1.1;
+            color: #1a1a1a;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 .highlight {
+            color: #d4af37;
+            display: block;
+            font-size: 4rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #3d3d3d;
+            max-width: 550px;
+            line-height: 1.9;
+            border-left: 3px solid #d4af37;
+            padding-left: 30px;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            max-height: 400px;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border: 1px solid #e0d6c8;
+            object-fit: cover;
+        }
+
+        /* EFATUR LOGO - Özel Bölüm */
+        .efatur-brand {
+            background: #fff;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .efatur-brand .brand-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .efatur-brand .brand-logo {
+            height: 60px;
+            width: auto;
+        }
+
+        .efatur-brand .brand-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: 4px;
+        }
+
+        .efatur-brand .brand-text .gold {
+            color: #d4af37;
+        }
+
+        /* ÖVGÜ BÖLÜMÜ - Prada tarzı grid */
+        .praise-section {
+            padding: 90px 0;
+            background: #f8f6f2;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .section-header .sub-head {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #8a7a6a;
+            font-weight: 300;
+        }
+
+        .section-header .line {
+            width: 70px;
+            height: 2px;
+            background: #d4af37;
+            margin: 15px auto 0;
+        }
+
+        .praise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .praise-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            border-bottom: 3px solid transparent;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .praise-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            border-bottom-color: #d4af37;
+        }
+
+        .praise-card .icon {
+            font-size: 2.2rem;
+            color: #d4af37;
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+
+        .praise-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        .praise-card p {
+            color: #4a4a4a;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .praise-card .gold-note {
+            font-size: 0.8rem;
+            color: #d4af37;
+            font-weight: 600;
+            margin-top: 15px;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        /* ÖVGÜ METNİ - Özel vurgu */
+        .testimonial-block {
+            background: #0a0a0a;
+            color: #fff;
+            padding: 70px 0;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .testimonial-block::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 7rem;
+            color: #d4af37;
+            opacity: 0.15;
+            position: absolute;
+            top: 10px;
+            left: 40px;
+        }
+
+        .testimonial-content {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .testimonial-content p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            line-height: 1.8;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .testimonial-content .author {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #d4af37;
+            font-weight: 400;
+        }
+
+        /* ARAÇ SORUMLUSU ÖZEL BÖLÜM - Görsel eklendi */
+        .manager-spotlight {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding: 70px 0;
+            background: #fff;
+            border-radius: 8px;
+            margin: 40px 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.03);
+        }
+
+        .manager-spotlight .text {
+            flex: 1;
+            padding: 0 30px;
+        }
+
+        .manager-spotlight .text .badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #d4af37;
+            font-weight: 600;
+            background: #f8f6f2;
+            padding: 6px 18px;
+            display: inline-block;
+            margin-bottom: 18px;
+            border-radius: 30px;
+        }
+
+        .manager-spotlight .text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 18px;
+        }
+
+        .manager-spotlight .text h2 span {
+            color: #d4af37;
+        }
+
+        .manager-spotlight .text p {
+            font-weight: 300;
+            color: #2d2d2d;
+            line-height: 2;
+            margin-bottom: 18px;
+        }
+
+        .manager-spotlight .text .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #8a7a6a;
+            margin-top: 15px;
+        }
+
+        .manager-spotlight .image-wrapper {
+            flex: 1;
+            padding: 0 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .manager-spotlight .image-wrapper img {
+            max-width: 100%;
+            height: auto;
+            max-height: 380px;
+            border-radius: 6px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+            border: 1px solid #e0d6c8;
+            object-fit: cover;
+        }
+
+        /* İLETİŞİM BÖLÜMÜ - Yeni Eklendi */
+        .contact-section {
+            background: #fff;
+            padding: 60px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f8f6f2;
+            padding: 18px 35px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .contact-item:hover {
+            border-color: #d4af37;
+            background: #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #d4af37;
+        }
+
+        .contact-item .info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-item .info .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8a7a6a;
+            font-weight: 300;
+        }
+
+        .contact-item .info .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .contact-item .info .value a {
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item .info .value a:hover {
+            color: #d4af37;
+        }
+
+        /* FOOTER - Prada tarzı */
+        footer {
+            background: #0a0a0a;
+            color: #888;
+            padding: 50px 0 25px;
+            border-top: 1px solid #2a2a2a;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .footer-grid h4 {
+            color: #fff;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-bottom: 18px;
+        }
+
+        .footer-grid p, .footer-grid li {
+            font-weight: 300;
+            font-size: 0.85rem;
+            line-height: 2;
+            list-style: none;
+        }
+
+        .footer-grid a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-grid a:hover {
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2a2a2a;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #555;
+        }
+
+        .social-icons a {
+            color: #888;
+            margin-left: 18px;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #d4af37;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .praise-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .manager-spotlight {
+                flex-direction: column;
+                padding: 40px;
+            }
+            .manager-spotlight .image-wrapper {
+                padding: 0;
+                width: 100%;
+            }
+            .hero-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content p {
+                max-width: 100%;
+                border-left: none;
+                padding-left: 0;
+                border-top: 2px solid #d4af37;
+                padding-top: 20px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .contact-grid {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            .hero-content h1 {
+                font-size: 3.2rem;
+            }
+            .hero-content h1 .highlight {
+                font-size: 2.6rem;
+            }
+            .praise-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-inner {
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .testimonial-content p {
+                font-size: 1.2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+            .efatur-brand .brand-text {
+                font-size: 1.5rem;
+            }
+            .manager-spotlight .text h2 {
+                font-size: 2.2rem;
+            }
+            .hero-image img {
+                max-height: 250px;
+            }
+            .contact-item {
+                width: 100%;
+                justify-content: center;
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo-area">
+                <!-- EFATUR LOGO -->
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP29skefzM4kCgafSyRT_3y0SZHPW0NliLkA&s" alt="Efatur Logo" class="logo-img">
+                <div class="logo-text">ÇAĞDAŞ <span>AKÇEŞME</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Ana Sayfa</a></li>
+                    <li><a href="#">Efatur</a></li>
+                    <li><a href="#">Sorumluluk</a></li>
+                    <li><a href="#">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO - "Efatur'un Kalbi Çağdaş Akçeşme" -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-subtitle"><i class="fas fa-gem" style="margin-right: 10px; color: #d4af37;"></i> Efatur'un Kalbi</div>
+                <h1>
+                    Çağdaş Akçeşme
+                    <span class="highlight">Araç Sorumlusu</span>
+                </h1>
+                <p>
+                    Lüksün, güvenin ve prestijin buluşma noktası. Çağdaş Akçeşme, Efatur'un kalbinde yer alan lider vizyonuyla araç sorumluluğunu sanata dönüştürüyor.
+                </p>
+            </div>
+            <div class="hero-image">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23d4af37' opacity='0.1'/%3E%3Ctext x='50' y='150' font-family='Inter' font-size='18' fill='%23333'%3E07 BID 480%3C/text%3E%3Ctext x='50' y='180' font-family='Inter' font-size='14' fill='%23666'%3Ecagdasakcesme7%3C/text%3E%3C/svg%3E"
+                     alt="Çağdaş Akçeşme ve aracı" 
+                     style="background: #e8e0d4; padding: 10px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- EFATUR BRAND BÖLÜMÜ -->
+    <section class="efatur-brand">
+        <div class="container brand-inner">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP29skefzM4kCgafSyRT_3y0SZHPW0NliLkA&s" alt="Efatur Logo" class="brand-logo">
+            <div class="brand-text">Efatur'un <span class="gold">Kalbi</span></div>
+            <div style="font-weight: 300; letter-spacing: 2px; color: #8a7a6a;">Çağdaş Akçeşme</div>
+        </div>
+    </section>
+
+    <!-- ÖVGÜ KARTLARI -->
+    <section class="praise-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-head">Övgü & Takdir</span>
+                <h2>Mükemmeliyetin İzleri</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="praise-grid">
+                <div class="praise-card">
+                    <span class="icon"><i class="fas fa-crown"></i></span>
+                    <h3>Liderlik Ruhu</h3>
+                    <p>Çağdaş Akçeşme, Efatur ailesinde vizyoner liderliğiyle tüm ekibe ilham veriyor. Her kararda mükemmeli hedefliyor.</p>
+                    <span class="gold-note">✦ Vizyoner</span>
+                </div>
+                <div class="praise-card">
+                    <span class="icon"><i class="fas fa-shield-alt"></i></span>
+                    <h3>Güvenin Temsili</h3>
+                    <p>Sorumluluk bilinci ve titiz çalışmalarıyla araç filosunun güvenliğini ve konforunu en üst seviyede tutuyor.</p>
+                    <span class="gold-note">✦ Güvenilir</span>
+                </div>
+                <div class="praise-card">
+                    <span class="icon"><i class="fas fa-star"></i></span>
+                    <h3>Detaylara Hakimiyet</h3>
+                    <p>Her bir aracın bakımından operasyonel süreçlere kadar, detaylara gösterdiği özenle fark yaratıyor.</p>
+                    <span class="gold-note">✦ Mükemmeliyetçi</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL / ÖVGÜ METNİ -->
+    <div class="testimonial-block">
+        <div class="container testimonial-content">
+            <p>"Çağdaş Akçeşme, Efatur'un kalbinde yer alan bir değer. Araç sorumlusu olarak sadece bir yönetici değil, aynı zamanda bir sanatçı. Her detayı özenle işleyerek, yolculukları unutulmaz kılıyor."</p>
+            <div class="author">— Efatur Yönetim Kurulu</div>
+        </div>
+    </div>
+
+    <!-- ARAÇ SORUMLUSU ÖZEL BÖLÜM -->
+    <section class="container">
+        <div class="manager-spotlight">
+            <div class="text">
+                <span class="badge"><i class="fas fa-user-tie"></i> Araç Sorumlusu</span>
+                <h2>Çağdaş <span>Akçeşme</span></h2>
+                <p>
+                    <strong>Liderlik, güven ve zarafet.</strong> Çağdaş Akçeşme, Efatur filosunun tüm operasyonel süreçlerini benzersiz bir hassasiyetle yönetiyor. 
+                    Onun rehberliğinde, her araç bir prestij objesine dönüşüyor. Müşteri memnuniyeti ve kalite standartları, onun felsefesinin temel taşları.
+                </p>
+                <p>
+                    Sadece bir sorumlu değil, bir <strong>lider</strong> ve <strong>ilham kaynağı</strong>. Çağdaş Akçeşme'nin vizyonu, geleceğin taşımacılık anlayışını şekillendiriyor.
+                </p>
+                <div class="signature">— Çağdaş Akçeşme</div>
+            </div>
+            <div class="image-wrapper">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='350' viewBox='0 0 400 350'%3E%3Crect width='400' height='350' fill='%23d4af37' opacity='0.08'/%3E%3Ctext x='40' y='120' font-family='Inter' font-size='22' font-weight='bold' fill='%231a1a1a'%3Ecagdasakcesme7%3C/text%3E%3Ctext x='40' y='160' font-family='Inter' font-size='16' fill='%23666'%3E07 BID 480%3C/text%3E%3Ctext x='40' y='200' font-family='Inter' font-size='14' fill='%238a7a6a'%3E39 beğeni%3C/text%3E%3Ctext x='40' y='240' font-family='Inter' font-size='15' font-style='italic' fill='%23333'%3E"Gerekirse bi gençlik daha yakarız..."%3C/text%3E%3C/svg%3E"
+                     alt="Çağdaş Akçeşme gönderisi" 
+                     style="background: #f0ece4;">
+            </div>
+        </div>
+    </section>
+
+    <!-- İLETİŞİM BÖLÜMÜ - Yeni Eklendi -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 40px;">
+                <span class="sub-head">İletişim</span>
+                <h2 style="font-size: 2.2rem;">Bize Ulaşın</h2>
+                <div class="line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="info">
+                        <span class="label">Telefon</span>
+                        <span class="value"><a href="tel:05337490211">0533 749 02 11</a></span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div class="info">
+                        <span class="label">E-posta</span>
+                        <span class="value"><a href="mailto:info@cagdasakcesme.com">info@cagdasakcesme.com</a></span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="info">
+                        <span class="label">Konum</span>
+                        <span class="value">Antalya, Türkiye</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Efatur | Çağdaş Akçeşme</h4>
+                    <p>Araç sorumluluğunda lüksün ve güvenin adresi. <br> <i class="fas fa-map-pin" style="color: #d4af37;"></i> Antalya, Türkiye</p>
+                    <p style="margin-top: 10px;"><i class="fas fa-phone" style="color: #d4af37;"></i> <a href="tel:05337490211" style="color: #888;">0533 749 02 11</a></p>
+                </div>
+                <div>
+                    <h4>Hizmetler</h4>
+                    <ul>
+                        <li><a href="#">Filo Yönetimi</a></li>
+                        <li><a href="#">Bakım & Servis</a></li>
+                        <li><a href="#">VIP Transfer</a></li>
+                        <li><a href="#">Danışmanlık</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Kurumsal</h4>
+                    <ul>
+                        <li><a href="#">Hakkımızda</a></li>
+                        <li><a href="#">Kariyer</a></li>
+                        <li><a href="#">Efatur</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><a href="tel:05337490211"><i class="fas fa-phone"></i> 0533 749 02 11</a></li>
+                        <li><a href="mailto:info@cagdasakcesme.com">info@cagdasakcesme.com</a></li>
+                        <li><a href="#">Çalışma Saatleri</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Efatur | Çağdaş Akçeşme. Tüm hakları saklıdır.</span>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
